@@ -308,11 +308,22 @@ body {
   .hud-slate { display: none; }
   .scene-layer { padding: 80px 22px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .star, .meteor, .planet, .grain { animation: none !important; }
-  [data-rv] { opacity: 1; transform: none; transition: none; }
-  .hero-fade { opacity: 1; }
-  /* Aun con animaciones del SO apagadas, el titulo se ensambla (version suave) */
-  .scene--hero .hero-ch { animation: assemble-fade .7s ease forwards; }
+/* ---------- Interruptor de animaciones ---------- */
+#anim-toggle {
+  position: fixed; right: 20px; bottom: 20px; z-index: 70;
+  width: 46px; height: 46px; border-radius: 50%;
+  border: 1px solid var(--card-line);
+  background: var(--card); color: var(--ink);
+  font-size: 18px; cursor: pointer;
+  display: grid; place-items: center;
+  backdrop-filter: blur(6px);
 }
-@keyframes assemble-fade { from { opacity: 0; } to { opacity: 1; } }
+#anim-toggle:hover { border-color: rgb(var(--acc) / 60%); }
+#anim-toggle[aria-pressed="false"] { opacity: .55; }
+
+html.anim-off *, html.anim-off *::before, html.anim-off *::after {
+  animation: none !important;
+  transition: none !important;
+}
+html.anim-off [data-rv] { opacity: 1 !important; transform: none !important; }
+html.anim-off .hero-ch, html.anim-off .hero-fade { opacity: 1 !important; transform: none !important; filter: none !important; }

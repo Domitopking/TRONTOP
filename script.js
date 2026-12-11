@@ -210,4 +210,19 @@
     setInterval(spawnMeteor, 950 + Math.random() * 950);
     spawnMeteor();
   })();
+
+  /* ---------- 10. Interruptor de animaciones (✦) ---------- */
+  var animToggle = $('#anim-toggle');
+  if (animToggle) {
+    var animOn = true;
+    try { animOn = localStorage.getItem('trontop-anim') !== 'off'; } catch (e) {}
+    document.documentElement.classList.toggle('anim-off', !animOn);
+    animToggle.setAttribute('aria-pressed', animOn ? 'true' : 'false');
+    animToggle.addEventListener('click', function () {
+      animOn = !animOn;
+      document.documentElement.classList.toggle('anim-off', !animOn);
+      animToggle.setAttribute('aria-pressed', animOn ? 'true' : 'false');
+      try { localStorage.setItem('trontop-anim', animOn ? 'on' : 'off'); } catch (e) {}
+    });
+  }
 })();
