@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="es" data-accent="red">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>TRONTOP · Portal oficial</title>
+    <meta name="description" content="TRONTOP — el launcher del futuro. Oscuridad cósmica, velocidad y personalización total. Para Minecraft Bedrock." />
+    <meta name="theme-color" content="#0b0614" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230b0614'/%3E%3Cpath d='M18 22h28M18 32h20M18 42h24' stroke='%23ff3b3b' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Preloader: cortina -->
+    <div id="pre" aria-hidden="true">
+      <div class="w l"></div>
+      <div class="w r"></div>
+      <div class="c"><b>TRONTOP</b><span id="pre-n">000</span><i><u id="pre-b"></u></i></div>
+    </div>
+
+    <div class="atmo" aria-hidden="true"></div>
+
+    <!-- HUD -->
+    <header class="hud">
+      <a href="#sc-01" class="hud-brand" aria-label="Volver al inicio">TRONTOP</a>
+      <p class="hud-slate" aria-hidden="true" id="hud-slate">SC.01 / HERO</p>
+      <div class="lang" role="group" aria-label="Idioma">
+        <a href="#sc-01" aria-current="true">ES</a>
+      </div>
+    </header>
+
+    <!-- Navegación lateral -->
+    <nav class="rail" aria-label="Escenas">
+      <a href="#sc-01" aria-label="SC.01 HERO" aria-current="true"></a>
+      <a href="#sc-02" aria-label="SC.02 SOBRE"></a>
+      <a href="#sc-03" aria-label="SC.03 CARACTERÍSTICAS"></a>
+      <a href="#sc-04" aria-label="SC.04 GALERÍA"></a>
+      <a href="#sc-05" aria-label="SC.05 PERSONALIZACIÓN"></a>
+      <a href="#sc-06" aria-label="SC.06 LANZAMIENTO"></a>
+      <a href="#sc-07" aria-label="SC.07 FINAL"></a>
+    </nav>
+
+    <main>
+      <!-- SC.01 HERO -->
+      <section id="sc-01" data-scene="01" class="scene scene--hero">
+        <div class="scene-layer">
+          <div class="hero">
+            <p class="slate hero-fade"><span class="slate-tick"></span>SC.01 / HERO</p>
+            <h1 class="hero-word" aria-label="TRONTOP">
+              <span class="hero-ch">T</span><span class="hero-ch">R</span><span class="hero-ch">O</span>
+              <span class="hero-ch">N</span><span class="hero-ch">T</span><span class="hero-ch">O</span>
+              <span class="hero-ch">P</span>
+            </h1>
+            <p class="hero-phrase hero-fade">El launcher del futuro.</p>
+            <p class="hero-compat hero-fade">Para Minecraft Bedrock · v1.0.0</p>
+          </div>
+          <p class="hero-scroll hero-fade" aria-hidden="true">Baja despacio<span></span></p>
+        </div>
+      </section>
+
+      <!-- SC.02 SOBRE -->
+      <section id="sc-02" data-scene="02" class="scene">
+        <div class="scene-layer">
+          <div class="split">
+            <div>
+              <p class="slate" data-rv="true"><span class="slate-tick"></span>SC.02 / SOBRE</p>
+              <h2 class="h2" data-rv="true">Rápido. Oscuro. Tuyo.</h2>
+              <p class="lead" data-rv="true">TRONTOP arranca en segundos y te da control total sobre tu experiencia. Sin ruido, sin anuncios, solo launcher.</p>
+            </div>
+            <div>
+              <dl class="stats" data-rv="true">
+                <div><dd>3.2s</dd><dt>arranque</dt></div>
+                <div><dd>100%</dd><dt>personalizable</dt></div>
+                <div><dd>0</dd><dt>anuncios</dt></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SC.03 CARACTERÍSTICAS -->
+      <section id="sc-03" data-scene="03" class="scene">
+        <div class="scene-layer">
+          <p class="slate" data-rv="true"><span class="slate-tick"></span>SC.03 / CARACTERÍSTICAS</p>
+          <h2 class="h2" data-rv="true">Todo lo que importa.</h2>
+          <div class="bento">
+            <article class="card card--wide" data-rv="true">
+              <h3>Fondo cósmico vivo</h3>
+              <p>Agujero negro, Saturno y meteoritos en tiempo real.</p>
+            </article>
+            <article class="card card--num" data-rv="true">
+              <p class="num">24</p><p>fps de animación</p>
+            </article>
+            <article class="card card--num" data-rv="true">
+              <p class="num">7</p><p>acentos de color</p>
+              <p class="accent-hint">Elige uno y toda la página lo sigue.</p>
+            </article>
+            <article class="card card--wide" data-rv="true">
+              <h3>Menú rediseñado</h3>
+              <p>Settings, Patch Notes y mucho más con estética futurista.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SC.04 GALERÍA -->
+      <section id="sc-04" data-scene="04" class="scene">
+        <div class="scene-layer">
+          <div class="gal-head">
+            <p class="slate" data-rv="true"><span class="slate-tick"></span>SC.04 / GALERÍA</p>
+            <h2 class="h2 h2--sm" data-rv="true">Así se ve.</h2>
+          </div>
+          <div class="gal-frames">
+            <figure class="gal-frame" data-rv="true">
+              <div class="glass gal-img"><div class="glass-in art art--menu"></div></div>
+              <figcaption class="gal-cap"><span class="gal-count">01 / 03</span><strong>Menú principal</strong><span>Solo el título, el cosmos y un botón.</span></figcaption>
+            </figure>
+            <figure class="gal-frame" data-rv="true">
+              <div class="glass gal-img"><div class="glass-in art art--settings"></div></div>
+              <figcaption class="gal-cap"><span class="gal-count">02 / 03</span><strong>Settings</strong><span>Tarjetas oscuras con acento rojo.</span></figcaption>
+            </figure>
+            <figure class="gal-frame" data-rv="true">
+              <div class="glass gal-img"><div class="glass-in art art--patch"></div></div>
+              <figcaption class="gal-cap"><span class="gal-count">03 / 03</span><strong>Patch Notes</strong><span>Cambios claros, versión y fecha.</span></figcaption>
+            </figure>
+          </div>
+          <div class="gal-tabs" role="group" aria-label="Elegir captura">
+            <button type="button" aria-current="true">Menú</button>
+            <button type="button">Settings</button>
+            <button type="button">Patch Notes</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SC.05 PERSONALIZACIÓN -->
+      <section id="sc-05" data-scene="05" class="scene">
+        <div class="scene-layer">
+          <p class="slate" data-rv="true"><span class="slate-tick"></span>SC.05 / PERSONALIZACIÓN</p>
+          <h2 class="h2" data-rv="true">Elige tu acento.</h2>
+          <p class="lead" data-rv="true">Prueba los colores: la página entera cambia al instante (y se guarda).</p>
+          <div class="dots" role="group" aria-label="colores de acento">
+            <button type="button" data-accent="red" title="Rojo" aria-label="Rojo" aria-pressed="true"><span></span></button>
+            <button type="button" data-accent="crimson" title="Carmesí" aria-label="Carmesí" aria-pressed="false"><span></span></button>
+            <button type="button" data-accent="amber" title="Ámbar" aria-label="Ámbar" aria-pressed="false"><span></span></button>
+            <button type="button" data-accent="violet" title="Violeta" aria-label="Violeta" aria-pressed="false"><span></span></button>
+            <button type="button" data-accent="cyan" title="Cian" aria-label="Cian" aria-pressed="false"><span></span></button>
+            <button type="button" data-accent="mint" title="Menta" aria-label="Menta" aria-pressed="false"><span></span></button>
+            <button type="button" data-accent="pink" title="Rosa" aria-label="Rosa" aria-pressed="false"><span></span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SC.06 LANZAMIENTO -->
+      <section id="sc-06" data-scene="06" class="scene">
+        <div class="scene-layer">
+          <p class="slate" data-rv="true"><span class="slate-tick"></span>SC.06 / LANZAMIENTO</p>
+          <h2 class="h2" data-rv="true">Qué viene.</h2>
+          <div class="roadmap">
+            <article class="card" data-rv="true"><h3>v1.0.0</h3><p>Primera versión pública: menú cósmico, Settings y Patch Notes rediseñados.</p></article>
+            <article class="card" data-rv="true"><h3>v1.1.0</h3><p>Más temas, idiomas y perfiles en la nube.</p></article>
+            <article class="card" data-rv="true"><h3>v2.0.0</h3><p>El futuro. Pronto.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SC.07 FINAL -->
+      <section id="sc-07" data-scene="07" class="scene scene--final">
+        <div class="scene-layer">
+          <div class="final">
+            <p class="slate" data-rv="true"><span class="slate-tick"></span>SC.07 / FINAL</p>
+            <h2 class="h2" data-rv="true">Aquí acaba la demo.</h2>
+            <p class="lead" data-rv="true">Lo que sigue pasa en la descarga.</p>
+            <a class="cta" href="#" data-rv="true">Descargar TRONTOP</a>
+          </div>
+          <footer class="credits" data-rv="true">
+            <p>Hecho por <strong>Domitopking</strong> · TRONTOP v1.0.0</p>
+            <p class="legal">Proyecto no oficial, sin afiliación con Mojang ni Microsoft. Úsalo bajo tu responsabilidad.</p>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <div class="grain" aria-hidden="true"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
