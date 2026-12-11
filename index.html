@@ -6,7 +6,7 @@
     <title>TRONTOP · Portal oficial</title>
     <meta name="description" content="TRONTOP — el launcher del futuro. Oscuridad cósmica, velocidad y personalización total. Para Minecraft Bedrock." />
     <meta name="theme-color" content="#0b0614" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230b0614'/%3E%3Cpath d='M18 22h28M18 32h20M18 42h24' stroke='%23ff3b3b' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <link rel="icon" type="image/png" href="icon.png" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -19,9 +19,21 @@
 
     <div class="atmo" aria-hidden="true"></div>
 
+    <!-- Fondo cósmico: estrellas, meteoritos y planetas -->
+    <div class="cosmos" aria-hidden="true">
+      <div id="stars"></div>
+      <div id="meteors"></div>
+      <div class="planet planet--a"></div>
+      <div class="planet planet--b"></div>
+      <div class="planet planet--c"></div>
+    </div>
+
     <!-- HUD -->
     <header class="hud">
-      <a href="#sc-01" class="hud-brand" aria-label="Volver al inicio">TRONTOP</a>
+      <a href="#sc-01" class="hud-brand" aria-label="Volver al inicio">
+        <img class="hud-logo" src="icon.png" alt="" width="28" height="28" />
+        <span>TRONTOP</span>
+      </a>
       <p class="hud-slate" aria-hidden="true" id="hud-slate">SC.01 / HERO</p>
       <div class="lang" role="group" aria-label="Idioma">
         <a href="#sc-01" aria-current="true">ES</a>

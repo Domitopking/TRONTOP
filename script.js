@@ -113,4 +113,60 @@
   window.addEventListener('DOMContentLoaded', function () {
     if (window.__trontopReady) window.__trontopReady();
   });
+
+  /* ---------- 9. Fondo cósmico: estrellas y meteoritos ---------- */
+  (function () {
+    var starsBox = $('#stars');
+    var meteorBox = $('#meteors');
+    if (!starsBox || !meteorBox) return;
+
+    function makeStars() {
+      var w = window.innerWidth, h = window.innerHeight;
+      var count = Math.min(150, Math.floor((w * h) / 9000));
+      var frag = document.createDocumentFragment();
+      for (var i = 0; i < count; i++) {
+        var s = document.createElement('span');
+        var sparkle = (i % 11 === 0);
+        s.className = 'star' + (sparkle ? ' star--sparkle' : '');
+        var size = sparkle ? (4 + Math.random() * 3) : (0.8 + Math.random() * 1.9);
+        s.style.width = s.style.height = size.toFixed(1) + 'px';
+        s.style.left = (Math.random() * 100).toFixed(2) + '%';
+        s.style.top = (Math.random() * 100).toFixed(2) + '%';
+        s.style.setProperty('--tw', (2.5 + Math.random() * 4).toFixed(2) + 's');
+        s.style.animationDelay = (Math.random() * 4).toFixed(2) + 's';
+        frag.appendChild(s);
+      }
+      starsBox.appendChild(frag);
+    }
+    makeStars();
+    window.addEventListener('resize', function () {
+      if (starsBox.children.length === 0) makeStars();
+    });
+
+    var active = 0;
+    function spawnMeteor() {
+      if (active >= 6) return;
+      var m = document.createElement('span');
+      m.className = 'meteor';
+      var dur = 1.3 + Math.random() * 1.4;
+      var rot = -(25 + Math.random() * 15);
+      var tx = -(50 + Math.random() * 40);
+      var ty = 35 + Math.random() * 45;
+      m.style.setProperty('--y', (Math.random() * 55).toFixed(1) + '%');
+      m.style.setProperty('--w', (90 + Math.random() * 90).toFixed(0) + 'px');
+      m.style.setProperty('--rot', rot.toFixed(0) + 'deg');
+      m.style.setProperty('--tx', tx.toFixed(0) + 'vw');
+      m.style.setProperty('--ty', ty.toFixed(0) + 'vh');
+      m.style.setProperty('--dur', dur.toFixed(2) + 's');
+      m.style.setProperty('--delay', (Math.random() * 0.6).toFixed(2) + 's');
+      m.addEventListener('animationend', function () {
+        if (m.parentNode) m.parentNode.removeChild(m);
+        active--;
+      });
+      meteorBox.appendChild(m);
+      active++;
+    }
+    setInterval(spawnMeteor, 1400 + Math.random() * 1200);
+    spawnMeteor();
+  })();
 })();

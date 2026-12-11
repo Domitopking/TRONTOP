@@ -46,6 +46,74 @@ body {
     radial-gradient(55% 40% at 85% 75%, rgba(60, 25, 90, .25), transparent 70%),
     radial-gradient(40% 30% at 75% 15%, rgba(255, 60, 60, .08), transparent 70%);
 }
+
+/* ---------- Fondo cósmico (estrellas, meteoritos, planetas) ---------- */
+.cosmos { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+#stars { position: absolute; inset: 0; }
+.star {
+  position: absolute; border-radius: 50%; background: #fff;
+  animation: twinkle var(--tw, 4s) ease-in-out infinite;
+}
+@keyframes twinkle { 0%,100% { opacity: .25; } 50% { opacity: 1; } }
+.star--sparkle {
+  border-radius: 0; background: transparent;
+  clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+  background: #fff;
+}
+#meteors { position: absolute; inset: 0; }
+.meteor {
+  position: absolute; top: var(--y); left: 105%;
+  width: var(--w, 120px); height: 2px;
+  background: linear-gradient(to left, transparent, rgba(255, 190, 150, .15) 30%, rgba(255, 120, 90, .95) 95%, #fff);
+  border-radius: 999px;
+  transform: rotate(var(--rot, -35deg));
+  opacity: 0;
+  animation: meteor-fall var(--dur, 1.6s) linear forwards;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes meteor-fall {
+  0% { opacity: 0; }
+  8% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(var(--rot, -35deg)) translate3d(var(--tx, -70vw), var(--ty, 55vh), 0); }
+}
+.planet {
+  position: absolute; border-radius: 50%;
+  will-change: transform;
+}
+.planet--a {
+  width: 240px; height: 240px; top: -60px; left: -70px;
+  background:
+    radial-gradient(circle at 34% 30%, rgba(255, 210, 170, .9), rgba(255, 120, 80, .25) 40%, transparent 60%),
+    repeating-linear-gradient(160deg, rgba(255, 160, 120, .35) 0 14px, rgba(60, 10, 20, .55) 14px 28px),
+    radial-gradient(circle at 50% 55%, #e2572c, #7a1018 70%, #2a0408);
+  box-shadow: inset -40px -30px 60px rgba(0, 0, 0, .55), 0 0 80px rgba(255, 90, 60, .18);
+  animation: spin-planet 90s linear infinite;
+}
+.planet--b {
+  width: 150px; height: 150px; bottom: 6%; right: 4%;
+  background:
+    radial-gradient(circle at 35% 30%, rgba(190, 220, 255, .95), rgba(90, 120, 220, .3) 45%, transparent 60%),
+    repeating-linear-gradient(20deg, rgba(120, 160, 255, .28) 0 10px, rgba(15, 20, 60, .5) 10px 20px),
+    radial-gradient(circle at 50% 55%, #3f5fd8, #1a1f5e 70%, #080a1e);
+  box-shadow: inset -26px -20px 42px rgba(0, 0, 0, .5), 0 0 60px rgba(90, 130, 255, .16);
+  animation: spin-planet 60s linear infinite reverse;
+}
+.planet--c {
+  width: 110px; height: 110px; top: 12%; right: 18%;
+  background: radial-gradient(circle at 36% 32%, #ffe8b0, #e8a148 55%, #6a2a12 90%);
+  box-shadow: inset -18px -14px 30px rgba(0, 0, 0, .55);
+  animation: float-planet 14s ease-in-out infinite;
+}
+.planet--c::after {
+  content: ""; position: absolute; left: -28%; right: -28%; top: 44%; height: 14px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 200, 140, .55);
+  transform: rotate(-18deg);
+}
+@keyframes spin-planet { to { transform: rotate(360deg); } }
+@keyframes float-planet {
+  0%,100% { transform: translateY(0); } 50% { transform: translateY(22px); }
+}
 .scene { position: relative; z-index: 1; }
 .scene-layer {
   min-height: 100vh;
@@ -83,8 +151,8 @@ body {
   background: linear-gradient(180deg, rgba(11,6,20,.7), transparent);
   pointer-events: none;
 }
-.hud-brand { font: 700 18px/1 var(--font); letter-spacing: .14em; color: var(--ink); text-decoration: none; pointer-events: auto; }
-.hud-brand::before { content: "◢ "; color: rgb(var(--acc)); }
+.hud-brand { display: inline-flex; align-items: center; gap: 10px; font: 700 18px/1 var(--font); letter-spacing: .14em; color: var(--ink); text-decoration: none; pointer-events: auto; }
+.hud-logo { width: 28px; height: 28px; border-radius: 7px; box-shadow: 0 0 18px rgb(var(--acc) / 35%); }
 .hud-slate { margin: 0 0 0 auto; font: 500 11px/1 var(--mono); letter-spacing: .3em; color: var(--muted); }
 .lang { display: flex; gap: 6px; pointer-events: auto; }
 .lang a { color: var(--muted); text-decoration: none; font: 600 12px/1 var(--mono); padding: 6px 8px; border: 1px solid transparent; border-radius: 6px; }
