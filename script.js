@@ -62,6 +62,18 @@
     el.style.animationDelay = (0.12 + i * 0.07) + 's';
   });
 
+  /* Repetir el ensamblaje al hacer clic en el titulo */
+  var heroWord = $('.hero-word');
+  if (heroWord) {
+    heroWord.addEventListener('click', function () {
+      $$('.hero-ch', heroWord).forEach(function (ch) {
+        ch.style.animation = 'none';
+        void ch.offsetWidth; /* forzar reflow */
+        ch.style.animation = '';
+      });
+    });
+  }
+
   /* ---------- 5. HUD: escena activa + riel ---------- */
   var scenes = $$('.scene');
   var slate = $('#hud-slate');

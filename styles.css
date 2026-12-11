@@ -299,8 +299,10 @@ body {
   .scene-layer { padding: 80px 22px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  * { animation: none !important; transition: none !important; }
-  [data-rv] { opacity: 1; transform: none; }
-  .hero-ch { opacity: 1; transform: none; }
+  .star, .meteor, .planet, .grain { animation: none !important; }
+  [data-rv] { opacity: 1; transform: none; transition: none; }
   .hero-fade { opacity: 1; }
+  /* Aun con animaciones del SO apagadas, el titulo se ensambla (version suave) */
+  .scene--hero .hero-ch { animation: assemble-fade .7s ease forwards; }
 }
+@keyframes assemble-fade { from { opacity: 0; } to { opacity: 1; } }
