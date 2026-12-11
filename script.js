@@ -134,13 +134,13 @@
 
     function makeStars() {
       var w = window.innerWidth, h = window.innerHeight;
-      var count = Math.min(150, Math.floor((w * h) / 9000));
+      var count = Math.min(220, Math.floor((w * h) / 6500));
       var frag = document.createDocumentFragment();
       for (var i = 0; i < count; i++) {
         var s = document.createElement('span');
         var sparkle = (i % 11 === 0);
         s.className = 'star' + (sparkle ? ' star--sparkle' : '');
-        var size = sparkle ? (4 + Math.random() * 3) : (0.8 + Math.random() * 1.9);
+        var size = sparkle ? (5 + Math.random() * 4) : (1.2 + Math.random() * 1.6);
         s.style.width = s.style.height = size.toFixed(1) + 'px';
         s.style.left = (Math.random() * 100).toFixed(2) + '%';
         s.style.top = (Math.random() * 100).toFixed(2) + '%';
@@ -151,21 +151,50 @@
       starsBox.appendChild(frag);
     }
     makeStars();
+
+    /* Constelaciones: estrellas unidas por lineas */
+    var SVGNS = 'http://www.w3.org/2000/svg';
+    var CONSTELLATIONS = [
+      [[8, 22], [13, 14], [19, 17], [16, 26], [10, 29]],
+      [[72, 12], [78, 8], [85, 15], [80, 22], [73, 20]],
+      [[50, 70], [57, 64], [64, 68], [60, 76], [52, 74]]
+    ];
+    function buildConstellations() {
+      var svg = $('#constellations');
+      if (!svg) return;
+      CONSTELLATIONS.forEach(function (pts) {
+        var line = document.createElementNS(SVGNS, 'polyline');
+        line.setAttribute('class', 'const-line');
+        line.setAttribute('points', pts.map(function (p) { return p[0] + ',' + p[1]; }).join(' '));
+        svg.appendChild(line);
+        pts.forEach(function (p) {
+          var s = document.createElement('span');
+          s.className = 'star star--sparkle';
+          s.style.width = s.style.height = '8px';
+          s.style.left = p[0] + '%';
+          s.style.top = p[1] + '%';
+          s.style.setProperty('--tw', '3s');
+          s.style.animationDelay = (Math.random() * 2).toFixed(2) + 's';
+          starsBox.appendChild(s);
+        });
+      });
+    }
+    buildConstellations();
     window.addEventListener('resize', function () {
       if (starsBox.children.length === 0) makeStars();
     });
 
     var active = 0;
     function spawnMeteor() {
-      if (active >= 6) return;
+      if (active >= 10) return;
       var m = document.createElement('span');
       m.className = 'meteor';
-      var dur = 1.3 + Math.random() * 1.4;
+      var dur = 1.2 + Math.random() * 1.3;
       var rot = -(25 + Math.random() * 15);
       var tx = -(50 + Math.random() * 40);
       var ty = 35 + Math.random() * 45;
       m.style.setProperty('--y', (Math.random() * 55).toFixed(1) + '%');
-      m.style.setProperty('--w', (90 + Math.random() * 90).toFixed(0) + 'px');
+      m.style.setProperty('--w', (110 + Math.random() * 130).toFixed(0) + 'px');
       m.style.setProperty('--rot', rot.toFixed(0) + 'deg');
       m.style.setProperty('--tx', tx.toFixed(0) + 'vw');
       m.style.setProperty('--ty', ty.toFixed(0) + 'vh');
@@ -178,7 +207,7 @@
       meteorBox.appendChild(m);
       active++;
     }
-    setInterval(spawnMeteor, 1400 + Math.random() * 1200);
+    setInterval(spawnMeteor, 950 + Math.random() * 950);
     spawnMeteor();
   })();
 })();
