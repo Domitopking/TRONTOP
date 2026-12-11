@@ -14,6 +14,7 @@
   --card: rgba(10, 16, 32, 0.72);
   --card-line: rgba(140, 170, 255, 0.12);
   --font: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  --display: "Orbitron", "Segoe UI", system-ui, sans-serif;
   --mono: ui-monospace, "JetBrains Mono", "Cascadia Code", Consolas, monospace;
 }
 
@@ -146,7 +147,7 @@ body {
 #pre .l { left: 0; }
 #pre .r { transition-delay: 70ms; right: 0; }
 #pre .c { text-align: center; color: var(--ink); letter-spacing: .28em; font: 500 12px/1 var(--mono); transition: opacity .2s; position: relative; }
-#pre .c b { letter-spacing: 0; color: rgb(var(--acc)); margin-bottom: 16px; font: 600 28px/1 var(--font); display: block; }
+#pre .c b { letter-spacing: .08em; color: rgb(var(--acc)); margin-bottom: 16px; font: 700 28px/1 var(--display); display: block; }
 #pre .c i { background: rgb(var(--line)); width: 132px; height: 1px; margin: 14px auto 0; display: block; overflow: hidden; }
 #pre .c u { background: rgb(var(--acc)); transform-origin: 0; height: 100%; display: block; transform: scaleX(0); }
 #pre.out .w { transform: scaleY(0); }
@@ -161,7 +162,7 @@ body {
   background: linear-gradient(180deg, rgba(11,6,20,.7), transparent);
   pointer-events: none;
 }
-.hud-brand { display: inline-flex; align-items: center; gap: 10px; font: 700 18px/1 var(--font); letter-spacing: .14em; color: var(--ink); text-decoration: none; pointer-events: auto; }
+.hud-brand { display: inline-flex; align-items: center; gap: 10px; font: 700 18px/1 var(--display); letter-spacing: .14em; color: var(--ink); text-decoration: none; pointer-events: auto; }
 .hud-logo { width: 28px; height: 28px; border-radius: 7px; box-shadow: 0 0 18px rgb(var(--acc) / 35%); }
 .hud-slate { margin: 0 0 0 auto; font: 500 11px/1 var(--mono); letter-spacing: .3em; color: var(--muted); }
 .lang { display: flex; gap: 6px; pointer-events: auto; }
@@ -182,7 +183,7 @@ body {
 
 /* ---------- Hero ---------- */
 .hero { min-height: 70vh; display: flex; flex-direction: column; justify-content: center; }
-.hero-word { margin: 0 0 18px; font: 800 clamp(52px, 14vw, 168px)/0.95 var(--font); letter-spacing: .02em; display: inline-flex; align-items: baseline; }
+.hero-word { margin: 0 0 18px; font: 800 clamp(52px, 14vw, 168px)/0.95 var(--display); letter-spacing: .05em; color: rgb(var(--acc)); display: inline-flex; align-items: baseline; }
 .hero-ch { display: inline-block; opacity: 0; }
 .scene--hero .hero-ch {
   animation: assemble 1s cubic-bezier(.2, 1.4, .3, 1) forwards;
