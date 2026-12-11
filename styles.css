@@ -4,15 +4,15 @@
 
 /* ---------- Paleta base ---------- */
 :root {
-  --bg: #0b0614;
-  --bg2: #120a1e;
-  --ink: #f5ebff;
-  --muted: #b8a8c8;
-  --line: rgb(88 45 150);
+  --bg: #04070f;
+  --bg2: #080e1c;
+  --ink: #eef4ff;
+  --muted: #9fb0cc;
+  --line: rgb(60 90 180);
   --acc: 255 59 59;        /* rojo TR (por defecto) */
   --acc-soft: 255 120 100;
-  --card: rgba(20, 12, 32, 0.72);
-  --card-line: rgba(255, 255, 255, 0.08);
+  --card: rgba(10, 16, 32, 0.72);
+  --card-line: rgba(140, 170, 255, 0.12);
   --font: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
   --mono: ui-monospace, "JetBrains Mono", "Cascadia Code", Consolas, monospace;
 }
@@ -38,13 +38,13 @@ body {
   overflow-x: hidden;
 }
 
-/* Ambiente: nebulosas */
+/* Ambiente: nebulosas espaciales */
 .atmo {
   position: fixed; inset: 0; z-index: 0; pointer-events: none;
   background:
-    radial-gradient(60% 45% at 15% 20%, rgba(120, 20, 40, .18), transparent 70%),
-    radial-gradient(55% 40% at 85% 75%, rgba(60, 25, 90, .25), transparent 70%),
-    radial-gradient(40% 30% at 75% 15%, rgba(255, 60, 60, .08), transparent 70%);
+    radial-gradient(60% 45% at 15% 20%, rgba(25, 55, 130, .22), transparent 70%),
+    radial-gradient(55% 40% at 85% 75%, rgba(70, 35, 150, .24), transparent 70%),
+    radial-gradient(40% 30% at 70% 10%, rgba(255, 60, 60, .07), transparent 70%);
 }
 
 /* ---------- Fondo cósmico (estrellas, meteoritos, planetas) ---------- */
@@ -172,14 +172,32 @@ body {
 
 /* ---------- Hero ---------- */
 .hero { min-height: 70vh; display: flex; flex-direction: column; justify-content: center; }
-.hero-word { margin: 0 0 18px; font: 800 clamp(52px, 14vw, 168px)/0.95 var(--font); letter-spacing: .02em; }
-.hero-ch { display: inline-block; opacity: 0; transform: translateY(110%) rotate(6deg); color: var(--ink); }
-.scene--hero .hero-ch { animation: ch-in .7s cubic-bezier(.2,.7,.2,1) forwards; }
-@keyframes ch-in { to { opacity: 1; transform: none; } }
-.hero-ch:nth-child(1){ animation-delay: .10s } .hero-ch:nth-child(2){ animation-delay: .17s }
-.hero-ch:nth-child(3){ animation-delay: .24s } .hero-ch:nth-child(4){ animation-delay: .31s }
-.hero-ch:nth-child(5){ animation-delay: .38s } .hero-ch:nth-child(6){ animation-delay: .45s }
-.hero-ch:nth-child(7){ animation-delay: .52s } .hero-ch:nth-child(8){ animation-delay: .59s }
+.hero-word { margin: 0 0 18px; font: 800 clamp(52px, 14vw, 168px)/0.95 var(--font); letter-spacing: .02em; white-space: nowrap; }
+.hero-ch { display: inline-block; opacity: 0; }
+.scene--hero .hero-ch {
+  animation: assemble 1s cubic-bezier(.2, 1.4, .3, 1) forwards;
+}
+@keyframes assemble {
+  0% {
+    opacity: 0;
+    transform: translateY(60px) translateX(var(--jx, 0px)) scale(2.6) rotate(var(--jr, 0deg));
+    filter: blur(12px);
+  }
+  55% { opacity: 1; filter: blur(0); }
+  78% { transform: translateY(-6px) scale(0.96) rotate(0deg); }
+  100% {
+    opacity: 1; transform: none; filter: blur(0);
+    text-shadow: 0 0 22px rgb(var(--acc) / 55%);
+  }
+}
+.hero-ch:nth-child(1){ --jx: -40px; --jr: -24deg; }
+.hero-ch:nth-child(2){ --jx: 30px;  --jr: 20deg; }
+.hero-ch:nth-child(3){ --jx: -26px; --jr: -18deg; }
+.hero-ch:nth-child(4){ --jx: 36px;  --jr: 26deg; }
+.hero-ch:nth-child(5){ --jx: -32px; --jr: -22deg; }
+.hero-ch:nth-child(6){ --jx: 24px;  --jr: 16deg; }
+.hero-ch:nth-child(7){ --jx: -30px; --jr: -20deg; }
+.hero-ch:nth-child(8){ --jx: 28px;  --jr: 18deg; }
 .hero-phrase { margin: 0 0 10px; font-size: clamp(18px, 2.6vw, 28px); color: rgb(var(--acc)); font-weight: 600; }
 .hero-compat { margin: 0; color: var(--muted); font-family: var(--mono); font-size: 13px; letter-spacing: .1em; }
 .hero-fade { opacity: 0; animation: fade-up .8s ease forwards; animation-delay: .8s; }
