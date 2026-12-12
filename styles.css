@@ -324,15 +324,24 @@ body {
 /* ---------- Final ---------- */
 .scene--final .scene-layer { justify-content: flex-end; min-height: 92vh; }
 .final { margin-bottom: 60px; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; }
 .cta {
-  display: inline-block; margin-top: 12px; padding: 16px 34px; border-radius: 999px;
+  display: inline-block; padding: 16px 34px; border-radius: 999px;
   background: linear-gradient(180deg, rgb(var(--acc)), rgb(var(--acc-soft)));
   color: #0b0614; font: 700 15px/1 var(--font); text-decoration: none;
   box-shadow: 0 12px 34px rgb(var(--acc) / 30%); transition: transform .25s, box-shadow .25s;
 }
 .cta:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgb(var(--acc) / 45%); }
+.cta--ghost {
+  background: transparent; color: rgb(var(--acc));
+  border: 1px solid rgb(var(--acc) / 55%);
+  box-shadow: none;
+}
+.cta--ghost:hover { background: rgb(var(--acc) / 10%); }
 .credits { padding-top: 24px; border-top: 1px solid var(--card-line); color: var(--muted); font-size: 13px; display: flex; flex-direction: column; gap: 6px; }
 .credits strong { color: var(--ink); }
+.credit-discord { color: rgb(var(--acc)); text-decoration: none; font-weight: 600; }
+.credit-discord:hover { text-decoration: underline; }
 .credits .legal { font-size: 11px; opacity: .7; }
 
 /* ---------- Revelado al hacer scroll ---------- */
